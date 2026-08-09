@@ -492,9 +492,6 @@
 
     [contenteditable="true"]:focus { outline: 2px solid rgba(240, 90, 36, 0.35); outline-offset: 3px; border-radius: 6px; }
 
-    #financial { padding-top: 58px; }
-    #financial .section-title { margin-bottom: 0; }
-
     @media (max-width: 1120px) {
       h1 { white-space: normal; }
       .events { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -526,10 +523,8 @@
       <span contenteditable="true">Zomato Food Delivery 简报</span>
     </a>
     <div class="nav-links">
-      <a href="#financial">财报分析</a>
       <a href="#topline">Topline</a>
       <a href="#bottomline">Bottomline</a>
-      <a href="#events">动态追踪</a>
       <a href="#sources">来源</a>
     </div>
   </nav>
@@ -559,12 +554,6 @@
       </aside>
     </section>
     <p class="fy-note" contenteditable="true">注：Zomato/Eternal 财年以 4 月至次年 3 月计，FY26 对应 2025 年 4 月至 2026 年 3 月；Q4FY26 对应 2026 年 1 月至 3 月，与 calendar year 不完全一致。</p>
-
-    <section id="financial">
-      <div class="section-title">
-        <h2 contenteditable="true">一、财报分析</h2>
-      </div>
-    </section>
 
     <section id="topline">
       <div class="section-title">
@@ -718,29 +707,6 @@
         </article>
       </div>
 
-    </section>
-
-    <section id="events">
-      <div class="section-title">
-        <h2 contenteditable="true">二、业务动态追踪</h2>
-        <p contenteditable="true">时间范围为近 12 个月（2025-07-10 至 2026-07-10）；事件筛选聚焦外卖、本地生活及 grocery/零售履约相关内容。</p>
-      </div>
-      <div class="event-controls" aria-label="业务动态筛选">
-        <div class="event-control">
-          <label for="eventLineFilter">业务线</label>
-          <select id="eventLineFilter"></select>
-        </div>
-        <div class="event-control">
-          <label for="eventRegionFilter">地区</label>
-          <select id="eventRegionFilter"></select>
-        </div>
-        <div class="event-control">
-          <label for="eventTypeFilter">事件类型</label>
-          <select id="eventTypeFilter"></select>
-        </div>
-        <p id="eventSummary" class="event-summary">显示 0 条</p>
-      </div>
-      <div id="eventsGrid" class="events"></div>
     </section>
 
     <section id="terms">
@@ -898,217 +864,6 @@
       green: "#00966b",
       purple: "#9b4fb3"
     };
-
-    const EVENT_THEME_CLASS = {
-      "AI": "ai",
-      "零售履约": "retail",
-      "配送": "rail",
-      "健康场景": "health",
-      "会员": "member",
-      "本地生活": "local",
-      "竞争格局": "competition",
-      "经营更新": "growth"
-    };
-
-    const EVENT_THEME_ORDER = ["AI", "零售履约", "配送", "健康场景", "会员", "本地生活", "竞争格局", "经营更新"];
-
-    const EVENTS_DATA = [
-      {
-        date: "2026-07-09",
-        theme: "AI",
-        line: "跨业务",
-        region: "印度",
-        type: "AI/技术",
-        tags: ["AI", "平台能力"],
-        title: "Eternal 披露 Gavel AI 评估基础设施",
-        summary: "Zomato Blog 披露 Gavel，用于在 Eternal 内部提升 AI 应用评估、迭代和质量控制能力。",
-        impact: "影响：AI 能力更偏平台底座，后续可服务外卖、Blinkit 和 District 的产品与运营效率。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/building-gavel-ai-evaluation-infrastructure-across-eternal" }]
-      },
-      {
-        date: "2026-05-28",
-        theme: "会员",
-        line: "外卖",
-        region: "印度",
-        type: "产品功能",
-        tags: ["会员", "健康餐"],
-        title: "Zomato 推出 Healthy Subscriptions",
-        summary: "Zomato Blog 披露健康餐订阅能力，将健康餐从单次下单扩展到周期性消费场景。",
-        impact: "影响：订阅机制有助于提升健康餐用户留存和订单频次。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/introducing-healthy-subscriptions-on-zomato" }]
-      },
-      {
-        date: "2026-04-29",
-        theme: "零售履约",
-        line: "零售履约",
-        region: "印度",
-        type: "经营更新",
-        tags: ["零售履约", "门店网络"],
-        title: "Blinkit 延续高增长并继续扩张门店网络",
-        summary: "Q4FY26 财报披露 Blinkit NOV 同比增长 95.4%，季度新增 216 家门店，期末门店数达 2,243 家。",
-        impact: "影响：零售履约增长继续由门店密度、品类扩展和服务覆盖驱动。",
-        links: [{ label: "财报来源", href: "Q4FY26.pdf" }]
-      },
-      {
-        date: "2026-04-29",
-        theme: "本地生活",
-        line: "本地生活",
-        region: "印度",
-        type: "经营更新",
-        tags: ["本地生活", "District"],
-        title: "District 增长恢复，本地生活入口继续整合",
-        summary: "Q4FY26 财报披露 Going-out NOV 同比增长 46.5%，District 作为统一 going-out 平台承载餐厅、电影、演出和场馆等场景。",
-        impact: "影响：本地生活业务的重点是扩大场景覆盖，并用统一入口提升跨场景复用。",
-        links: [{ label: "财报来源", href: "Q4FY26.pdf" }]
-      },
-      {
-        date: "2026-04-29",
-        theme: "经营更新",
-        line: "外卖",
-        region: "印度",
-        type: "经营更新",
-        tags: ["经营更新", "NOV"],
-        title: "Food Delivery NOV 增速连续改善",
-        summary: "Q4FY26 food delivery NOV 同比增长 18.8%，管理层称增速连续三个季度改善，并继续向 20%+ 长期预期靠近。",
-        impact: "影响：外卖增长恢复仍主要看价格敏感客群扩张和订单频次改善。",
-        links: [{ label: "财报来源", href: "Q4FY26.pdf" }]
-      },
-      {
-        date: "2026-04-29",
-        theme: "竞争格局",
-        line: "外卖",
-        region: "印度",
-        type: "竞争",
-        tags: ["竞争格局", "模式选择"],
-        title: "Zomato 暂不跟随 Swiggy Toing 模式",
-        summary: "Earnings call 中管理层表示，目前没有计划做与 Swiggy Toing 类似的模式，Bistro 仍是较小规模实验。",
-        impact: "影响：外卖主站仍聚焦既有供需策略，而非快速复制竞品新模式。",
-        links: [{ label: "电话会来源", href: "Q4FY26-earnings-call-transcript.pdf" }]
-      },
-      {
-        date: "2026-03-27",
-        theme: "配送",
-        line: "外卖",
-        region: "印度",
-        type: "履约能力",
-        tags: ["配送", "铁路场景"],
-        title: "Food on Train 支持列车延误场景履约",
-        summary: "Zomato Blog 披露 Food on Train 会结合列车实时运行状态安排履约，而不只依赖固定时刻表。",
-        impact: "影响：实时调度能力降低铁路场景延误对交付成功率的影响。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/food-on-train-and-train-delays-what-to-expect" }]
-      },
-      {
-        date: "2026-03-24",
-        theme: "配送",
-        line: "外卖",
-        region: "印度",
-        type: "履约能力",
-        tags: ["配送", "PNR"],
-        title: "Food on Train 用 PNR 串联路线和交付",
-        summary: "Zomato Blog 披露 Food on Train 围绕 PNR、站点、车厢交付和订单追踪设计下单流程。",
-        impact: "影响：铁路场景被标准化后，有助于提升非家庭/办公场景下单确定性。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/9-things-to-know-before-you-order-food-on-a-train-with-zomato" }]
-      },
-      {
-        date: "2026-03-23",
-        theme: "健康场景",
-        line: "外卖",
-        region: "印度",
-        type: "产品功能",
-        tags: ["健康场景", "信息透明"],
-        title: "Healthy Mode 增加评分和营养信息",
-        summary: "Zomato Blog 披露 Healthy Mode 为健康餐提供评分、营养信息和筛选能力。",
-        impact: "影响：信息透明提升健康餐转化，也给餐厅健康供给更明确展示位。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/zomato-healthy-mode-explained-scores-nutrition-info-smart-filters" }]
-      },
-      {
-        date: "2026-03-22",
-        theme: "健康场景",
-        line: "外卖",
-        region: "印度",
-        type: "产品功能",
-        tags: ["健康场景", "入口优化"],
-        title: "Healthy Mode 成为外卖健康入口",
-        summary: "Zomato Blog 披露 Healthy Mode 作为 app 内健康餐入口，强调日常化和可复购的健康外卖选择。",
-        impact: "影响：外卖入口从泛搜索扩展到垂直场景，有利于提升健康餐发现效率。",
-        links: [
-          { label: "打开原文 1", href: "https://www.zomato.com/blog/healthy-mode-on-zomato-a-simpler-way-to-order-better" },
-          { label: "打开原文 2", href: "https://www.zomato.com/blog/healthy-mode-on-zomato-built-for-everyday-ordering-not-just-fitness-goals" }
-        ]
-      },
-      {
-        date: "2026-03-20",
-        theme: "配送",
-        line: "外卖",
-        region: "印度",
-        type: "履约能力",
-        tags: ["配送", "IRCTC"],
-        title: "Food on Train 扩展铁路旅途用餐场景",
-        summary: "Zomato 通过 IRCTC e-catering 合作，将外卖服务延伸到铁路旅途中的车站取餐和车厢配送场景。",
-        impact: "影响：外卖从城市即时配送扩展到出行场景，增加订单发生场景。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/food-on-train-on-zomato-how-it-works-and-what-to-expect" }]
-      },
-      {
-        date: "2026-02-03",
-        theme: "健康场景",
-        line: "外卖",
-        region: "印度",
-        type: "会员",
-        tags: ["健康场景", "用户激励"],
-        title: "Healthy High-five 用奖励机制提升健康餐频次",
-        summary: "Zomato Blog 披露 Healthy High-five Challenge，用积分和奖励机制鼓励用户持续选择健康餐。",
-        impact: "影响：健康餐从一次性筛选变成可持续运营的用户激励场景。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/healthy-high-five-challenge" }]
-      },
-      {
-        date: "2026-01-23",
-        theme: "会员",
-        line: "本地生活",
-        region: "印度",
-        type: "会员",
-        tags: ["会员", "District Pass"],
-        title: "District Pass 建立本地生活会员入口",
-        summary: "Q3FY26 财报披露 District Pass 覆盖 movies 和 dining-out，是 District 长期 loyalty program 的第一步。",
-        impact: "影响：本地生活会员体系有助于提高多场景复用和用户留存。",
-        links: [{ label: "财报来源", href: "Q3FY26.pdf" }]
-      },
-      {
-        date: "2026-01-23",
-        theme: "零售履约",
-        line: "零售履约",
-        region: "印度",
-        type: "经营更新",
-        tags: ["零售履约", "盈利拐点"],
-        title: "Blinkit 调整后 EBITDA 首次转正",
-        summary: "Q3FY26 财报披露 Blinkit 调整后 EBITDA 首次季度转正，同时继续扩张门店和供给密度。",
-        impact: "影响：零售履约从单纯扩张进入增长和利润模型同步验证阶段。",
-        links: [{ label: "财报来源", href: "Q3FY26.pdf" }]
-      },
-      {
-        date: "2025-08-28",
-        theme: "配送",
-        line: "外卖",
-        region: "印度",
-        type: "履约能力",
-        tags: ["配送", "铁路场景"],
-        title: "Zomato 披露铁路旅客用餐使用场景",
-        summary: "Zomato Blog 介绍 train travellers 如何使用 Food on Train 解决旅途中用餐选择和交付问题。",
-        impact: "影响：铁路场景验证外卖履约可进入更长链路的出行消费场景。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/how-train-travellers-are-making-mealtimes-effortlessly-delicious-with-zomato" }]
-      },
-      {
-        date: "2025-08-06",
-        theme: "配送",
-        line: "外卖",
-        region: "印度",
-        type: "履约能力",
-        tags: ["配送", "铁路场景"],
-        title: "Food on Train 教育用户线上订餐流程",
-        summary: "Zomato Blog 通过常见误区解释线上订火车餐的流程、可靠性和使用方式。",
-        impact: "影响：用户教育降低新场景使用门槛，为铁路外卖订单增长铺垫。",
-        links: [{ label: "打开原文", href: "https://www.zomato.com/blog/5-common-myths-about-ordering-food-on-trains-online-debunked" }]
-      }
-    ];
 
     function chartFrame(svgId, options = {}) {
       const svg = document.getElementById(svgId);
@@ -1312,86 +1067,6 @@
         ${labels}`;
     }
 
-    function formatEventDate(value) {
-      if (/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return value.replace(/-/g, ".");
-      return value;
-    }
-
-    function eventThemeClass(theme) {
-      return EVENT_THEME_CLASS[theme] || "growth";
-    }
-
-    function populateSelect(selectId, values, defaultLabel) {
-      const select = document.getElementById(selectId);
-      if (!select) return;
-      const current = select.value || "all";
-      select.innerHTML = [`<option value="all">${defaultLabel}</option>`]
-        .concat(values.map(value => `<option value="${escapeAttr(value)}">${value}</option>`))
-        .join("");
-      select.value = values.includes(current) ? current : "all";
-    }
-
-    function initEventFilters() {
-      populateSelect("eventLineFilter", [...new Set(EVENTS_DATA.map(event => event.line))], "全部业务线");
-      populateSelect("eventRegionFilter", [...new Set(EVENTS_DATA.map(event => event.region))], "全部地区");
-      populateSelect("eventTypeFilter", [...new Set(EVENTS_DATA.map(event => event.type))], "全部事件类型");
-      ["eventLineFilter", "eventRegionFilter", "eventTypeFilter"].forEach(id => {
-        document.getElementById(id)?.addEventListener("change", renderEvents);
-      });
-    }
-
-    function filteredEvents() {
-      const line = document.getElementById("eventLineFilter")?.value || "all";
-      const region = document.getElementById("eventRegionFilter")?.value || "all";
-      const type = document.getElementById("eventTypeFilter")?.value || "all";
-      return EVENTS_DATA.filter(event =>
-        (line === "all" || event.line === line) &&
-        (region === "all" || event.region === region) &&
-        (type === "all" || event.type === type)
-      );
-    }
-
-    function sortEventsByTheme(events) {
-      return events.slice().sort((a, b) => {
-        const themeDiff = EVENT_THEME_ORDER.indexOf(a.theme) - EVENT_THEME_ORDER.indexOf(b.theme);
-        if (themeDiff !== 0) return themeDiff;
-        return b.date.localeCompare(a.date);
-      });
-    }
-
-    function eventCardHtml(event) {
-      const themeClass = eventThemeClass(event.theme);
-      const tagHtml = event.tags.map((tag, index) => {
-        const className = index === 0 ? ` class="tag-${themeClass}"` : "";
-        return `<span${className}>${tag}</span>`;
-      }).join("");
-      const links = (event.links || []).map(link =>
-        `<a class="event-link" href="${escapeAttr(link.href)}" target="_blank" rel="noreferrer">${link.label} ↗</a>`
-      ).join("");
-      return `<article class="event theme-${themeClass}">
-        <span class="event-type">${event.theme}</span>
-        <div class="event-body">
-          <time>${formatEventDate(event.date)}</time>
-          <div class="tags">${tagHtml}</div>
-          <h3>${event.title}</h3>
-          <p>${event.summary}</p>
-          <div class="impact">${event.impact}</div>
-          ${links ? `<div class="event-links">${links}</div>` : ""}
-        </div>
-      </article>`;
-    }
-
-    function renderEvents() {
-      const grid = document.getElementById("eventsGrid");
-      if (!grid) return;
-      const events = sortEventsByTheme(filteredEvents());
-      grid.innerHTML = events.map(eventCardHtml).join("");
-      const summary = document.getElementById("eventSummary");
-      if (summary) {
-        summary.textContent = `显示 ${events.length} 条`;
-      }
-    }
-
     function initCharts() {
       drawComboBarLineChart("scaleChart", DATA.foodDelivery, [
         { key: "nov", name: "NOV", color: COLORS.orange },
@@ -1411,8 +1086,6 @@
       initEditing();
       initCharts();
       initChartTooltip();
-      initEventFilters();
-      renderEvents();
     });
     window.addEventListener("resize", initCharts);
   </script>
